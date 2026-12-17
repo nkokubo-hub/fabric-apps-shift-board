@@ -11,11 +11,14 @@
 #   ORDER BY m.store_id, m.year_month;
 
 # %%
-# グラフの日本語が □ になるときは、先に別のセルで  %pip install japanize-matplotlib
+# グラフの日本語用のフォント（Fabric の Spark 環境には日本語フォントが入っていない）
+%pip install -q matplotlib-fontja
+
+# %%
 import pandas as pd
 
 try:
-    import japanize_matplotlib  # noqa: F401
+    import matplotlib_fontja  # noqa: F401  日本語フォントを matplotlib に登録する
 except ImportError:
     pass
 
