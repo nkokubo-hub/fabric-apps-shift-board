@@ -58,7 +58,7 @@ def conn():
     # 古い取込が残っている状態：旧店舗 S01、店長が S01 担当、E1 の条件は店長が設定済み、変更案が 1 件
     c.execute("INSERT INTO Store VALUES ('old-s01','S01','旧京都',NULL,NULL,480,1200)")
     c.execute("INSERT INTO AppUser VALUES ('u1','kyoto@x','京都店長','店長','old-s01',NULL)")
-    c.execute("INSERT INTO AppUser VALUES ('u2','nomura@gmail.com','野村','スタッフ',NULL,'E1')")
+    c.execute("INSERT INTO AppUser VALUES ('u2','nomura@example.com','野村','スタッフ',NULL,'E1')")
     c.execute("INSERT INTO AppUser VALUES ('u3','area@x','エリア','エリアマネージャー',NULL,NULL)")
     c.execute("INSERT INTO StaffRule VALUES ('r1','E1','{}',NULL,'学生',NULL,'設定','kyoto@x')")
     c.execute("INSERT INTO StaffRule VALUES ('r2','E9','{}',NULL,NULL,NULL,'推定',NULL)")

@@ -38,8 +38,8 @@ export const VIEWER: Actor = { email: null, name: '閲覧のみ', role: null };
 
 /**
  * メールを比べられる形にする。
- * 招待したゲスト（Entra B2B）は、サインイン名が alice_gmail.com#EXT#@contoso.onmicrosoft.com の形で来ることがあるので、
- * alice@gmail.com に戻してから比べる（ドメインに _ は使えないので、最後の _ が @ だったところ）。
+ * 招待したゲスト（Entra B2B）は、サインイン名が alice_example.com#EXT#@contoso.onmicrosoft.com の形で来ることがあるので、
+ * alice@example.com に戻してから比べる（ドメインに _ は使えないので、最後の _ が @ だったところ）。
  */
 export function canonicalEmail(s: string): string {
   const t = s.trim().toLowerCase();

@@ -26,8 +26,8 @@ describe('resolveActor', () => {
     expect(resolveActor('first@x', []).role).toBe('管理者');
   });
   it('matches an invited guest by the email they were invited with', () => {
-    const staffUsers: AppUserRecord[] = [{ id: '2', email: 'Nomura.Miho@gmail.com', name: '野村', role: 'スタッフ', employeeCode: 'E1' }];
-    expect(resolveActor('nomura.miho_gmail.com#EXT#@contoso.onmicrosoft.com', staffUsers)).toMatchObject({ role: 'スタッフ', employeeCode: 'E1' });
+    const staffUsers: AppUserRecord[] = [{ id: '2', email: 'Nomura.Miho@example.com', name: '野村', role: 'スタッフ', employeeCode: 'E1' }];
+    expect(resolveActor('nomura.miho_example.com#EXT#@contoso.onmicrosoft.com', staffUsers)).toMatchObject({ role: 'スタッフ', employeeCode: 'E1' });
     expect(canonicalEmail('a_b_c_example.co.jp#EXT#@t.onmicrosoft.com')).toBe('a_b_c@example.co.jp');
     expect(canonicalEmail(' K@X ')).toBe('k@x');
   });
