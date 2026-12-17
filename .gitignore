@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+coverage/
+__pycache__/
+.pytest_cache/
+.superpowers/
+# デプロイ先の ID や鍵が入るので公開しない
+.env*
+app/rayfin/.env*
+app/rayfin/.deployments.json
+app/rayfin/.temp/
+app/rayfin.config.json

@@ -1,0 +1,36 @@
+id: shift-board
+name: shift-board
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    # スタッフ（アルバイト）も Entra ID で入る：会社の Entra に「ゲスト」として招待し、
+    # メールのワンタイムパスコードでサインインしてもらう（Microsoft 365 のライセンスもパスワードも不要）。
+    # メール＋パスワードはローカル開発用（デプロイ後は Fabric SSO だけ）。誰でも登録できてしまうので使わない
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://<デプロイ後のアプリの URL>
+  data:
+    enabled: true
+    path: packages/data
+    buildCommand: npm run build
+    dialect: "mssql"
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+  storage:
+    enabled: false
+  functions:
+    enabled: false

@@ -1,0 +1,224 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Bridged tokens — kept in `@theme static` so the CSS vars are always
+   emitted, not tree-shaken when no Tailwind utility consumes them.
+   Required because <VegaVisual> and <DataGrid> read these at runtime via
+   `useCssTheme()` and project them into a JS theme object (Vega's SVG output
+   cannot resolve `var()` references). */
+@theme static {
+  --color-brand: #0f6cbd; /* bar/area fills, button-like brand surfaces */
+  --color-brand-foreground: #0f6cbd; /* line/point marks, branded text & emphasis */
+  --color-hover: #f5f5f5; /* row/cell hover surface in DataGrid + visuals */
+}
+
+@theme {
+  /* Color tokens — light theme
+     Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
+     Each token has a -foreground pair for text on that surface. */
+  /* ミントブルー × ブラウンのパレット */
+  --color-background: #eef8fa; /* うすいミントブルー */
+  --color-foreground: #3d2a20; /* こげ茶 */
+
+  --color-card: #ffffff;
+  --color-card-foreground: #3a241d;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #3a241d;
+
+  --color-primary: #1d8796; /* 濃いめのミントブルー */
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #dcf1f4;
+  --color-secondary-foreground: #3a241d;
+
+  --color-muted: #e2f2f5;
+  --color-muted-foreground: #5d7a80;
+
+  --color-accent: #dcf1f4;
+  --color-accent-foreground: #3a241d;
+
+  --color-destructive: #c8466a;
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #c6e5ea;
+  --color-input: #b0dbe2;
+  --color-ring: #3fb3c2;
+
+  /* 過不足とシフトの色 */
+  --color-short: #ec7a97; /* 不足：ラズベリー */
+  --color-short-soft: #fde3ea;
+  --color-short-strong: #c8466a;
+  --color-ok: #f3efe9; /* ちょうど：ミルク */
+  --color-ok-soft: #f4f1ec;
+  --color-ok-strong: #1d7f8c;
+  --color-over: #6ccbd4; /* 余り：ミントブルー */
+  --color-over-soft: #d6f0f3;
+  --color-over-strong: #1d7f8c;
+  --color-bean: #6b4430; /* シフトの棒：ブラウン */
+  --color-support: #1d8796; /* 応援：濃いミントブルー */
+  --color-support-soft: #d6eff3;
+  --color-cream: #f6fcfd;
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-4xl: 24px;
+  --radius-5xl: 32px;
+  --radius-6xl: 40px;
+  --radius-full: 9999px;
+  --radius: 6px;
+
+  /* Spacing — 4px grid; use only these tokens, no interpolation. *-nudge = base − 2px.
+     Usage: p-*, m-*, gap-* (e.g. p-400 gap-300) */
+  --spacing-none: 0;
+  --spacing-100-nudge: 2px;
+  --spacing-100: 4px;
+  --spacing-200-nudge: 6px;
+  --spacing-200: 8px;
+  --spacing-300-nudge: 10px;
+  --spacing-300: 12px;
+  --spacing-400: 16px;
+  --spacing-500: 20px;
+  --spacing-600: 24px;
+  --spacing-700: 28px;
+  --spacing-800: 32px;
+
+  /* Font Sizes — 100-based scale 
+     Usage: text-* (e.g. text-300, text-hero-900) */
+  --text-100: 10px;
+  --text-200: 12px;
+  --text-300: 14px;
+  --text-400: 16px;
+  --text-500: 20px;
+  --text-600: 24px;
+  --text-hero-700: 28px;
+  --text-hero-800: 32px;
+  --text-hero-900: 40px;
+  --text-hero-1000: 68px;
+
+  /* Line Heights — paired with font sizes
+     Usage: leading-* (e.g. leading-300) */
+  --leading-100: 14px;
+  --leading-200: 16px;
+  --leading-300: 20px;
+  --leading-400: 22px;
+  --leading-500: 28px;
+  --leading-600: 32px;
+  --leading-hero-700: 36px;
+  --leading-hero-800: 40px;
+  --leading-hero-900: 52px;
+  --leading-hero-1000: 92px;
+
+  /* Font Weights
+     Usage: font-* (e.g. font-semibold) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Families
+     Usage: font-* (e.g. font-heading, font-base) */
+  --font-heading:
+    'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic UI', 'Segoe UI', 'Segoe UI Web (West European)',
+    /* headings, titles, display text */ -apple-system, BlinkMacSystemFont,
+    Roboto, 'Helvetica Neue', sans-serif;
+  --font-base:
+    'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'BIZ UDPGothic', 'Yu Gothic UI', 'Segoe UI', 'Segoe UI Web (West European)',
+    /* body text, labels, UI controls */ -apple-system, BlinkMacSystemFont,
+    Roboto, 'Helvetica Neue', sans-serif;
+  --font-monospace:
+    Consolas, 'Courier New', Courier, monospace; /* code, pre-formatted text */
+  --font-numeric:
+    Bahnschrift, 'Segoe UI',
+    /* KPI values, numeric displays */ 'Segoe UI Web (West European)',
+    -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+
+  /* Icon Sizes — 100-based scale
+     Usage: icon-size-* custom utility (e.g. icon-size-200) */
+  --icon-size-100: 12px;
+  --icon-size-200: 16px;
+  --icon-size-300: 20px;
+  --icon-size-400: 24px;
+  --icon-size-500: 28px;
+  --icon-size-600: 32px;
+  --icon-size-700: 48px;
+}
+
+@utility icon-size-* {
+  width: --value(--icon-size-*);
+  height: --value(--icon-size-*);
+}
+
+@layer base {
+  .dark {
+    /* Color tokens — dark theme */
+    /* ダークブラウン × ミントブルー */
+    --color-background: #1f1512;
+    --color-foreground: #e9f7f3;
+
+    --color-card: #2a1d18;
+    --color-card-foreground: #e9f7f3;
+
+    --color-popover: #2a1d18;
+    --color-popover-foreground: #e9f7f3;
+
+    --color-primary: #7fd3dc;
+    --color-primary-foreground: #1f1512;
+
+    --color-secondary: #34251f;
+    --color-secondary-foreground: #e9f7f3;
+
+    --color-muted: #34251f;
+    --color-muted-foreground: #a9c8cd;
+
+    --color-accent: #3f2d25;
+    --color-accent-foreground: #e9f7f3;
+
+    --color-short-soft: #5a2533;
+    --color-ok-soft: #3a2c26;
+    --color-over-soft: #1d4550;
+    --color-support-soft: #1d4550;
+    --color-cream: #2a1d18;
+    --color-bean: #a8765a;
+
+    --color-destructive: #c50f1f;
+    --color-destructive-foreground: #ffffff;
+
+    --color-border: #4a372e;
+    --color-input: #5a443a;
+    --color-ring: #7fd3dc;
+
+    --color-brand: #115ea3;
+    --color-brand-foreground: #479ef5;
+    --color-hover: #3d3d3d;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-base);
+    /* ブラウンの水玉 */
+    background-image:
+      radial-gradient(rgb(107 68 48 / 0.08) 1.6px, transparent 1.9px),
+      radial-gradient(rgb(107 68 48 / 0.05) 1.2px, transparent 1.5px);
+    background-size: 34px 34px, 34px 34px;
+    background-position: 0 0, 17px 19px;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
