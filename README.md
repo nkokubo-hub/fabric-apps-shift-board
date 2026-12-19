@@ -176,4 +176,4 @@ npx rayfin up --workspace-id <ワークスペース ID>
 
 コードは MIT ライセンス（LICENSE を参照）。Contoso Coffee のダミーデータ本体はこのリポジトリに含めていません。データは CC BY 4.0 で、Zenn × Microsoft Fabric 記事投稿コンテストのページ（https://zenn.dev/contests/microsoft-fabric-2026 ）から入手できます。
 
-ただし、画面のテスト用に、このデータから 2 店分（京都四条店・梅田店）を取り出して加工したもの（`app/packages/frontend/src/test/fixtures/kyoto-umeda.json`）を含めています。出典：Contoso Coffee ダミーデータ v1.0.0（日本マイクロソフト／Zenn × Microsoft Fabric 記事投稿コンテスト）、CC BY 4.0。
+ただし、画面のテスト用に、このデータから 2 店分（京都四条店・梅田店）を取り出して加工したもの（`app/packages/frontend/src/test/fixtures/kyoto-umeda.json`）を含めています。出典：Contoso Coffee ダミーデータ v1.0.0（マイクロソフト提供、Zenn × Microsoft Fabric 記事投稿コンテスト）、CC BY 4.0。
